@@ -1,33 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Babafemi's Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <center>
-  <h1>Welcome to Babafemi's Portfolio</h1>
-  <img src="images/Mepic2.jpg" alt="Babafemi's Picture" width="200">
-  <P>Hi, I'm Babafemi, a passionate developer with a love for creating innovative solutions. Explore my work and let's connect!</P>
-  <h4>Explore my projects on Github</h4>
-  <a href="https://github.com/Femitun" target="_blank" title="GitHub Profile">GitHub Profile</a>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="profile-image-wrapper">
+        <img src="images/Mepic2.jpg" alt="Babafemi's Picture" class="profile-image">
+      </div>
+      <h1 class="hero-title">Welcome to Babafemi's Portfolio</h1>
+      <p class="hero-description">Hi, I'm Babafemi, a passionate developer with a love for creating innovative solutions. Explore my work and let's connect!</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/Femitun" target="_blank" title="GitHub Profile" class="btn btn-primary">
+          <span class="btn-icon">📦</span> View GitHub Profile
+        </a>
+        <a href="#projects" class="btn btn-secondary">Explore Projects</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>↓</span>
+    </div>
+  </section>
 
-  <h3>My Projects</h3>
-  <table>
-    <tr>
-      <td align="center">
-        <img src="images/img.webp" alt="Project Image" width="200"><br>
-        <h4>Project 1</h4>
-      </td>
-      <td align="center">
-        <img src="images/img.webp" alt="Project Image" width="200"><br>
-        <h4>Project 2</h4>
-      </td>
-      <td align="center">
-        <img src="images/img.webp" alt="Project Image" width="200"><br>
-        <h4>Project 3</h4>
-      </td>
-    </tr>
-  </table>
-  </center>
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <p class="section-subtitle">Check out some of my recent work</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image-wrapper">
+            <img src="images/img.webp" alt="Project 1" class="project-image">
+            <div class="project-overlay">
+              <button class="overlay-btn">View Details</button>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Project 1</h3>
+            <p>An innovative solution using cutting-edge technology</p>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-card">
+          <div class="project-image-wrapper">
+            <img src="images/img.webp" alt="Project 2" class="project-image">
+            <div class="project-overlay">
+              <button class="overlay-btn">View Details</button>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Project 2</h3>
+            <p>A modern web application with responsive design</p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">API</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-card">
+          <div class="project-image-wrapper">
+            <img src="images/img.webp" alt="Project 3" class="project-image">
+            <div class="project-overlay">
+              <button class="overlay-btn">View Details</button>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Project 3</h3>
+            <p>Full-stack development with advanced features</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Django</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Babafemi. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://github.com/Femitun" target="_blank" class="social-link">GitHub</a>
+        <a href="#" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">Twitter</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,209 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechStore - Your Online Tech Shop</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <center>
+<body class="ecommerce-page">
     
-    <!-- Header -->
-    <table width="100%" bgcolor="#2c3e50" cellpadding="15" border="0">
-      <tr>
-        <td width="30%">
-          <font color="white" size="5"><b>TechStore</b></font>
-        </td>
-        <td width="40%" align="center">
-          <a href="#home"><font color="white">Home</font></a> &nbsp;&nbsp;
-          <a href="#products"><font color="white">Products</font></a> &nbsp;&nbsp;
-          <a href="#cart"><font color="white">Cart</font></a> &nbsp;&nbsp;
-          <a href="#contact"><font color="white">Contact</font></a>
-        </td>
-        <td width="30%" align="right">
-          <font color="white">Login | Cart (0)</font>
-        </td>
-      </tr>
-    </table>
+  <!-- Header/Navigation -->
+  <header class="ecommerce-header">
+    <nav class="ecommerce-nav">
+      <div class="nav-logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">TechStore</span>
+      </div>
+      <ul class="ecommerce-menu">
+        <li><a href="#home" class="menu-link active">Home</a></li>
+        <li><a href="#products" class="menu-link">Products</a></li>
+        <li><a href="#deals" class="menu-link">Deals</a></li>
+        <li><a href="#contact" class="menu-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-btn login-btn">
+          <span class="btn-icon">👤</span> Login
+        </button>
+        <button class="nav-btn cart-btn">
+          <span class="btn-icon">🛒</span> Cart 
+          <span class="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="hero-content-wrapper">
+      <div class="hero-text">
+        <span class="hero-tag">New Arrivals 2025</span>
+        <h1 class="hero-heading">Welcome to TechStore!</h1>
+        <p class="hero-description">Your one-stop shop for the latest tech gadgets and innovations</p>
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <span>Free Shipping</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Quality Guaranteed</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <span>Secure Payment</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#products" class="cta-primary">Shop Now →</a>
+          <a href="#deals" class="cta-secondary">View Deals</a>
+        </div>
+      </div>
+      <div class="hero-decoration">
+        <div class="floating-card card-1">
+          <span class="card-icon">💻</span>
+          <p>Laptops</p>
+        </div>
+        <div class="floating-card card-2">
+          <span class="card-icon">🎧</span>
+          <p>Audio</p>
+        </div>
+        <div class="floating-card card-3">
+          <span class="card-icon">⌚</span>
+          <p>Wearables</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Products Section -->
+  <section id="products" class="products-section-ecommerce">
+    <div class="products-header">
+      <h2 class="section-title-ecommerce">Featured Products</h2>
+      <p class="section-subtitle-ecommerce">Discover our handpicked collection of premium tech</p>
+    </div>
     
-    <br><br>
-    
-    <!-- Hero Section -->
-    <table width="80%" border="0" bgcolor="#ecf0f1" cellpadding="30">
-      <tr>
-        <td>
-          <font size="6" color="#2c3e50"><b>Welcome to TechStore!</b></font><br><br>
-          <font size="4" color="#7f8c8d">Your one-stop shop for the latest tech gadgets</font><br><br>
-          <a href="#products"><b>Shop Now</b></a>
-        </td>
-      </tr>
-    </table>
-    
-    <br><br>
-    
-    <!-- Products Section -->
-    <a name="products"></a>
-    <h2>Featured Products</h2>
-    <hr width="80%">
-    
-    <br>
-    
-    <!-- Product Grid -->
-    <table width="80%" border="0" cellspacing="20">
+    <div class="products-grid-ecommerce">
       
-      <!-- Row 1 -->
-      <tr>
-        <!-- Product 1 -->
-        <td width="33%" align="center" valign="top">
-          <table width="100%" border="1" bordercolor="#ddd" cellpadding="15">
-            <tr bgcolor="#f8f9fa">
-              <td>
-                <img src="images/img.webp" alt="Laptop" width="200" height="200"><br><br>
-                <b><font size="4">Gaming Laptop Pro</font></b><br>
-                <font color="#7f8c8d">Intel i7, 16GB RAM, RTX 3060</font><br><br>
-                <font size="5" color="#27ae60"><b>$1,299</b></font><br><br>
-                Rating: 5/5 (124 reviews)<br><br>
-                <input type="number" value="1" min="1" max="10" size="5"><br><br>
-                <input type="submit" value="Add to Cart">
-              </td>
-            </tr>
-          </table>
-        </td>
-        
-        <!-- Product 2 -->
-        <td width="33%" align="center" valign="top">
-          <table width="100%" border="1" bordercolor="#ddd" cellpadding="15">
-            <tr bgcolor="#f8f9fa">
-              <td>
-                <img src="images/img.webp" alt="Headphones" width="200" height="200"><br><br>
-                <b><font size="4">Wireless Headphones</font></b><br>
-                <font color="#7f8c8d">Noise Cancelling, 30hrs Battery</font><br><br>
-                <font size="5" color="#27ae60"><b>$199</b></font><br><br>
-                Rating: 4/5 (89 reviews)<br><br>
-                <input type="number" value="1" min="1" max="10" size="5"><br><br>
-                <input type="submit" value="Add to Cart">
-              </td>
-            </tr>
-          </table>
-        </td>
-        
-        <!-- Product 3 -->
-        <td width="33%" align="center" valign="top">
-          <table width="100%" border="1" bordercolor="#ddd" cellpadding="15">
-            <tr bgcolor="#f8f9fa">
-              <td>
-                <img src="images/img.webp" alt="Smartwatch" width="200" height="200"><br><br>
-                <b><font size="4">Smart Watch Ultra</font></b><br>
-                <font color="#7f8c8d">Fitness Tracker, GPS, Heart Rate</font><br><br>
-                <font size="5" color="#27ae60"><b>$399</b></font><br><br>
-                Rating: 5/5 (256 reviews)<br><br>
-                <input type="number" value="1" min="1" max="10" size="5"><br><br>
-                <input type="submit" value="Add to Cart">
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
+      <!-- Product 1 -->
+      <div class="product-card-ecommerce">
+        <div class="product-badge-ecommerce bestseller">Best Seller</div>
+        <div class="product-image-wrapper-ecommerce">
+          <img src="images/img.webp" alt="Laptop" class="product-image-ecommerce">
+          <button class="quick-view-btn">Quick View</button>
+        </div>
+        <div class="product-info-ecommerce">
+          <h3 class="product-name">Gaming Laptop Pro</h3>
+          <p class="product-description">Intel i7, 16GB RAM, RTX 3060</p>
+          <div class="product-rating">
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+            <span class="reviews">(124)</span>
+          </div>
+          <div class="product-price-section">
+            <span class="product-price">$1,299</span>
+          </div>
+          <div class="product-actions">
+            <input type="number" value="1" min="1" max="10" class="quantity-input">
+            <button class="add-to-cart-btn">
+              <span class="cart-icon">🛒</span> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
       
-      <!-- Row 2 -->
-      <tr>
-        <!-- Product 4 -->
-        <td width="33%" align="center" valign="top">
-          <table width="100%" border="1" bordercolor="#ddd" cellpadding="15">
-            <tr bgcolor="#f8f9fa">
-              <td>
-                <img src="images/img.webp" alt="Tablet" width="200" height="200"><br><br>
-                <b><font size="4">Tablet Pro 12"</font></b><br>
-                <font color="#7f8c8d">10-core CPU, 256GB Storage</font><br><br>
-                <font size="5" color="#27ae60"><b>$799</b></font><br><br>
-                Rating: 4/5 (67 reviews)<br><br>
-                <input type="number" value="1" min="1" max="10" size="5"><br><br>
-                <input type="submit" value="Add to Cart">
-              </td>
-            </tr>
-          </table>
-        </td>
-        
-        <!-- Product 5 -->
-        <td width="33%" align="center" valign="top">
-          <table width="100%" border="1" bordercolor="#ddd" cellpadding="15">
-            <tr bgcolor="#f8f9fa">
-              <td>
-                <img src="images/img.webp" alt="Keyboard" width="200" height="200"><br><br>
-                <b><font size="4">Mechanical Keyboard</font></b><br>
-                <font color="#7f8c8d">RGB Backlit, Cherry MX Switches</font><br><br>
-                <font size="5" color="#27ae60"><b>$149</b></font><br><br>
-                Rating: 5/5 (342 reviews)<br><br>
-                <input type="number" value="1" min="1" max="10" size="5"><br><br>
-                <input type="submit" value="Add to Cart">
-              </td>
-            </tr>
-          </table>
-        </td>
-        
-        <!-- Product 6 -->
-        <td width="33%" align="center" valign="top">
-          <table width="100%" border="1" bordercolor="#ddd" cellpadding="15">
-            <tr bgcolor="#f8f9fa">
-              <td>
-                <img src="images/img.webp" alt="Mouse" width="200" height="200"><br><br>
-                <b><font size="4">Gaming Mouse Pro</font></b><br>
-                <font color="#7f8c8d">16000 DPI, Wireless, RGB</font><br><br>
-                <font size="5" color="#27ae60"><b>$79</b></font><br><br>
-                Rating: 4/5 (198 reviews)<br><br>
-                <input type="number" value="1" min="1" max="10" size="5"><br><br>
-                <input type="submit" value="Add to Cart">
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
+      <!-- Product 2 -->
+      <div class="product-card-ecommerce">
+        <div class="product-badge-ecommerce sale">-20% Off</div>
+        <div class="product-image-wrapper-ecommerce">
+          <img src="images/img.webp" alt="Headphones" class="product-image-ecommerce">
+          <button class="quick-view-btn">Quick View</button>
+        </div>
+        <div class="product-info-ecommerce">
+          <h3 class="product-name">Wireless Headphones</h3>
+          <p class="product-description">Noise Cancelling, 30hrs Battery</p>
+          <div class="product-rating">
+            <span class="stars">⭐⭐⭐⭐</span>
+            <span class="reviews">(89)</span>
+          </div>
+          <div class="product-price-section">
+            <span class="product-price">$199</span>
+            <span class="original-price">$249</span>
+          </div>
+          <div class="product-actions">
+            <input type="number" value="1" min="1" max="10" class="quantity-input">
+            <button class="add-to-cart-btn">
+              <span class="cart-icon">🛒</span> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
       
-    </table>
-
+      <!-- Product 3 -->
+      <div class="product-card-ecommerce">
+        <div class="product-badge-ecommerce new">New</div>
+        <div class="product-image-wrapper-ecommerce">
+          <img src="images/img.webp" alt="Smartwatch" class="product-image-ecommerce">
+          <button class="quick-view-btn">Quick View</button>
+        </div>
+        <div class="product-info-ecommerce">
+          <h3 class="product-name">Smart Watch Ultra</h3>
+          <p class="product-description">Fitness Tracker, GPS, Heart Rate</p>
+          <div class="product-rating">
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+            <span class="reviews">(256)</span>
+          </div>
+          <div class="product-price-section">
+            <span class="product-price">$399</span>
+          </div>
+          <div class="product-actions">
+            <input type="number" value="1" min="1" max="10" class="quantity-input">
+            <button class="add-to-cart-btn">
+              <span class="cart-icon">🛒</span> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 4 -->
+      <div class="product-card-ecommerce">
+        <div class="product-image-wrapper-ecommerce">
+          <img src="images/img.webp" alt="Tablet" class="product-image-ecommerce">
+          <button class="quick-view-btn">Quick View</button>
+        </div>
+        <div class="product-info-ecommerce">
+          <h3 class="product-name">Tablet Pro 12"</h3>
+          <p class="product-description">10-core CPU, 256GB Storage</p>
+          <div class="product-rating">
+            <span class="stars">⭐⭐⭐⭐</span>
+            <span class="reviews">(67)</span>
+          </div>
+          <div class="product-price-section">
+            <span class="product-price">$799</span>
+          </div>
+          <div class="product-actions">
+            <input type="number" value="1" min="1" max="10" class="quantity-input">
+            <button class="add-to-cart-btn">
+              <span class="cart-icon">🛒</span> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 5 -->
+      <div class="product-card-ecommerce">
+        <div class="product-badge-ecommerce bestseller">Best Seller</div>
+        <div class="product-image-wrapper-ecommerce">
+          <img src="images/img.webp" alt="Keyboard" class="product-image-ecommerce">
+          <button class="quick-view-btn">Quick View</button>
+        </div>
+        <div class="product-info-ecommerce">
+          <h3 class="product-name">Mechanical Keyboard</h3>
+          <p class="product-description">RGB Backlit, Cherry MX Switches</p>
+          <div class="product-rating">
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+            <span class="reviews">(342)</span>
+          </div>
+          <div class="product-price-section">
+            <span class="product-price">$149</span>
+          </div>
+          <div class="product-actions">
+            <input type="number" value="1" min="1" max="10" class="quantity-input">
+            <button class="add-to-cart-btn">
+              <span class="cart-icon">🛒</span> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 6 -->
+      <div class="product-card-ecommerce">
+        <div class="product-badge-ecommerce sale">-15% Off</div>
+        <div class="product-image-wrapper-ecommerce">
+          <img src="images/img.webp" alt="Mouse" class="product-image-ecommerce">
+          <button class="quick-view-btn">Quick View</button>
+        </div>
+        <div class="product-info-ecommerce">
+          <h3 class="product-name">Gaming Mouse Pro</h3>
+          <p class="product-description">16000 DPI, Wireless, RGB</p>
+          <div class="product-rating">
+            <span class="stars">⭐⭐⭐⭐</span>
+            <span class="reviews">(198)</span>
+          </div>
+          <div class="product-price-section">
+            <span class="product-price">$79</span>
+            <span class="original-price">$93</span>
+          </div>
+          <div class="product-actions">
+            <input type="number" value="1" min="1" max="10" class="quantity-input">
+            <button class="add-to-cart-btn">
+              <span class="cart-icon">🛒</span> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="ecommerce-footer">
+    <div class="footer-content-ecommerce">
+      <div class="footer-section">
+        <h3 class="footer-heading">About TechStore</h3>
+        <p class="footer-text">
+          Your trusted source for the latest technology and gadgets.
+          We offer quality products at competitive prices with excellent customer service.
+        </p>
+        <div class="payment-methods">
+          <span class="payment-icon">💳</span>
+          <span class="payment-icon">🏦</span>
+          <span class="payment-icon">💰</span>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link-item">About Us</a></li>
+          <li><a href="#" class="footer-link-item">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link-item">Terms & Conditions</a></li>
+          <li><a href="#" class="footer-link-item">Shipping Info</a></li>
+          <li><a href="#" class="footer-link-item">Track Order</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3 class="footer-heading">Contact Info</h3>
+        <div class="contact-info">
+          <p class="contact-item">
+            <span class="contact-icon">📧</span> support@techstore.com
+          </p>
+          <p class="contact-item">
+            <span class="contact-icon">📱</span> +1 (555) 123-4567
+          </p>
+          <p class="contact-item">
+            <span class="contact-icon">📍</span> 123 Tech Street, Silicon Valley
+          </p>
+        </div>
+        <div class="social-media">
+          <a href="https://github.com/Femitun" target="_blank" class="social-btn">GitHub</a>
+          <a href="#" class="social-btn">Twitter</a>
+          <a href="#" class="social-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
     
-    <br><br>
-    
-    <!-- Footer -->
-    <table width="100%" bgcolor="#2c3e50" cellpadding="20" border="0">
-      <tr>
-        <td width="33%" valign="top">
-          <font color="white" size="4"><b>About TechStore</b></font><br><br>
-          <font color="#bdc3c7" size="2">
-            Your trusted source for the latest technology and gadgets.
-            We offer quality products at competitive prices with excellent customer service.
-          </font>
-        </td>
-        <td width="33%" valign="top">
-          <font color="white" size="4"><b>Quick Links</b></font><br><br>
-          <font color="#bdc3c7" size="2">
-            <a href="#"><font color="#3498db">About Us</font></a><br>
-            <a href="#"><font color="#3498db">Privacy Policy</font></a><br>
-            <a href="#"><font color="#3498db">Terms & Conditions</font></a><br>
-            <a href="#"><font color="#3498db">Shipping Info</font></a><br>
-            <a href="#"><font color="#3498db">Track Order</font></a>
-          </font>
-        </td>
-        <td width="33%" valign="top">
-          <font color="white" size="4"><b>Contact Info</b></font><br><br>
-          <font color="#bdc3c7" size="2">
-            Email: support@techstore.com<br>
-            Phone: +1 (555) 123-4567<br>
-            Address: 123 Tech Street, Silicon Valley<br><br>
-            <a href="https://github.com/Femitun" target="_blank"><font color="#3498db">GitHub</font></a> |
-            <a href="#"><font color="#3498db">Twitter</font></a> |
-            <a href="#"><font color="#3498db">Instagram</font></a>
-          </font>
-        </td>
-      </tr>
-      <tr>
-        <td colspan="3" align="center">
-          <hr width="90%" color="#34495e">
-          <font color="#95a5a6" size="2">
-            &copy; 2025 TechStore. All Rights Reserved.
-          </font>
-        </td>
-      </tr>
-    </table>
-    
-  </center>
+    <div class="footer-bottom">
+      <p>&copy; 2025 TechStore. All Rights Reserved.</p>
+    </div>
+  </footer>
+  
 </body>
 </html>

@@ -1,179 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Babafemi's Blog</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <center>
-    <table width="80%" cellpadding="10">
-      <tr bgcolor=orange>
-        <td>
-          <center>
-            <font color="white" size="6"><b>Babafemi's Tech Blog</b></font><br>
-            <font color="white" size="3">Coding, Development and Technology Insights</font>
-          </center>
-        </td>
-      </tr>
-    </table>    
-    <br>
+<body class="blog-page">
+  
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">✍️</span>
+        <span class="brand-text">Babafemi's Blog</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="blog-header">
+    <div class="header-content">
+      <h1 class="blog-title">Babafemi's Tech Blog</h1>
+      <p class="blog-subtitle">Coding, Development and Technology Insights</p>
+      <div class="header-decoration">
+        <span class="deco-line"></span>
+        <span class="deco-dot">•</span>
+        <span class="deco-line"></span>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Blog Posts Section -->
+  <main class="blog-container">
     
-    <table cellspacing="10">
-      <tr>
-        <td><a href="#home"><b>Home</b></a></td>
-        <td><b>|</b></td>
-        <td><a href="#about"><b>About</b></a></td>
-        <td><b>|</b></td>
-        <td><a href="#contact"><b>Contact</b></a></td>
-      </tr>
-    </table>
+    <!-- Featured Post -->
+    <article class="blog-post featured-post">
+      <div class="post-badge">Featured</div>
+      <div class="post-image-container">
+        <img src="images/Mepic2.jpg" alt="Web Development" class="post-image">
+        <div class="post-category">Web Development</div>
+      </div>
+      <div class="post-content">
+        <h2 class="post-title">Getting Started with Web Development</h2>
+        <div class="post-meta">
+          <span class="meta-item">
+            <span class="meta-icon">📅</span> October 17, 2025
+          </span>
+          <span class="meta-item">
+            <span class="meta-icon">👤</span> By Babafemi
+          </span>
+          <span class="meta-item">
+            <span class="meta-icon">⏱️</span> 5 min read
+          </span>
+        </div>
+        <p class="post-excerpt">
+          Web development is an exciting journey that opens up countless opportunities. 
+          Whether you're building your first website or creating complex web applications, 
+          understanding the fundamentals of HTML, CSS, and JavaScript is crucial. 
+          In this post, I'll share my experience learning web development and the resources 
+          that helped me the most.
+        </p>
+        <p class="post-text">
+          Starting with HTML is the best approach because it's the backbone of every website. 
+          Once you understand how to structure content with HTML, adding styling with CSS 
+          becomes much easier. The key is to practice regularly and build real projects.
+        </p>
+        <button class="read-more-btn">Read Full Article →</button>
+      </div>
+    </article>
     
-    <br><br>
-    
-    <table width="80%">
+    <!-- Regular Posts Grid -->
+    <div class="posts-grid">
       
-      <tr>
-        <td align="left">
-          <h2>Getting Started with Web Development</h2>
-          <p><i>Published: October 17, 2025 | By Babafemi</i></p>
-          <hr>
-          <img src="images/Mepic2.jpg" alt="Web Development" width="200" height="200">
-          <p align="justify">
-            Web development is an exciting journey that opens up countless opportunities. 
-            Whether you're building your first website or creating complex web applications, 
-            understanding the fundamentals of HTML, CSS, and JavaScript is crucial. 
-            In this post, I'll share my experience learning web development and the resources 
-            that helped me the most.
-          </p>
-          <p align="justify">
-            Starting with HTML is the best approach because it's the backbone of every website. 
-            Once you understand how to structure content with HTML, adding styling with CSS 
-            becomes much easier. The key is to practice regularly and build real projects.
-          </p>
-        </td>
-      </tr>
-      <tr><td><br></td></tr>
-      
-      
-      <tr>
-        <td align="left">
-          <h2>Understanding GitHub and Version Control</h2>
-          <p><i>Published: October 14, 2025 | By Babafemi</i></p>
-          <hr>
-          <img src="images/gh.png" alt="GitHub" width="200" height="200">
-          <p align="justify">
+      <article class="blog-post">
+        <div class="post-image-container">
+          <img src="images/gh.png" alt="GitHub" class="post-image">
+          <div class="post-category">Version Control</div>
+        </div>
+        <div class="post-content">
+          <h2 class="post-title">Understanding GitHub and Version Control</h2>
+          <div class="post-meta">
+            <span class="meta-item">
+              <span class="meta-icon">📅</span> October 14, 2025
+            </span>
+            <span class="meta-item">
+              <span class="meta-icon">👤</span> By Babafemi
+            </span>
+          </div>
+          <p class="post-excerpt">
             Version control is one of the most important skills every developer should master. 
             GitHub has become the industry standard for managing code and collaborating with 
             other developers. In this article, I'll explain why version control matters and 
             how to get started with Git and GitHub.
           </p>
-          <p align="justify">
+          <p class="post-text">
             Git allows you to track changes in your code, revert to previous versions, and 
             work on different features simultaneously through branches. GitHub takes this 
             further by providing a platform to host your repositories online and collaborate 
             with developers worldwide.
           </p>
-        </td>
-      </tr>
+          <button class="read-more-btn">Read Full Article →</button>
+        </div>
+      </article>
       
-      <tr><td><br></td></tr>
-      
-
-      <tr>
-        <td align="left">
-          <h2>5 Tips for Writing Clean Code</h2>
-          <p><i>Published: October 10, 2025 | By Babafemi</i></p>
-          <hr>
-          <p align="justify">
+      <article class="blog-post">
+        <div class="post-content no-image">
+          <div class="post-icon">💻</div>
+          <h2 class="post-title">5 Tips for Writing Clean Code</h2>
+          <div class="post-meta">
+            <span class="meta-item">
+              <span class="meta-icon">📅</span> October 10, 2025
+            </span>
+            <span class="meta-item">
+              <span class="meta-icon">👤</span> By Babafemi
+            </span>
+          </div>
+          <p class="post-excerpt">
             Writing clean, maintainable code is just as important as making it work. 
             Here are my top 5 tips for writing better code:
           </p>
-          <ol align="left">
-            <li><b>Use meaningful variable names</b> - Your code should be self-documenting</li>
-            <li><b>Keep functions small and focused</b> - Each function should do one thing well</li>
-            <li><b>Comment when necessary</b> - Explain the "why," not the "what"</li>
-            <li><b>Be consistent</b> - Follow a style guide and stick to it</li>
-            <li><b>Refactor regularly</b> - Don't be afraid to improve existing code</li>
+          <ol class="post-list">
+            <li><strong>Use meaningful variable names</strong> - Your code should be self-documenting</li>
+            <li><strong>Keep functions small and focused</strong> - Each function should do one thing well</li>
+            <li><strong>Comment when necessary</strong> - Explain the "why," not the "what"</li>
+            <li><strong>Be consistent</strong> - Follow a style guide and stick to it</li>
+            <li><strong>Refactor regularly</strong> - Don't be afraid to improve existing code</li>
           </ol>
-          <p align="justify">
+          <p class="post-text">
             Remember, code is read more often than it's written. Taking time to write 
             clean code will save you and your team countless hours in the future.
           </p>
-        </td>
-      </tr>
+          <button class="read-more-btn">Read Full Article →</button>
+        </div>
+      </article>
       
-    </table>
-    
-    <br><br>
-    
-    <a name="about"></a>
-    <table width="70%" border="0" cellpadding="20" bgcolor="#f0f0f0">
-      <tr>
-        <td>
-          <h2>About Me</h2>
-          <img src="images/Mepic2.jpg" alt="Babafemi" width="150" height="150">
-          <p align="justify">
-            Hi! I'm Babafemi, a passionate developer and tech enthusiast. I created this blog 
-            to share my journey in software development, document what I learn, and help 
-            others who are on the same path. Feel free to connect with me on 
-            <a href="https://github.com/Femitun" target="_blank">GitHub</a>!
-          </p>
-        </td>
-      </tr>
-    </table>
-    
-    <br><br>
-    
-    <a name="contact"></a>
-    <table width="70%" cellpadding="20">
-      <tr bgcolor=orange>
-        <td>
-          <font color="white" size="4"><b>Get In Touch</b></font>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <form>
-            <table cellpadding="5">
-              <tr>
-                <td align="right"><b>Name:</b></td>
-                <td><input type="text" name="name" size="40" placeholder="Your Name"></td>
-              </tr>
-              <tr>
-                <td align="right"><b>Email:</b></td>
-                <td><input type="email" name="email" size="40" placeholder="your.email@example.com"></td>
-              </tr>
-              <tr>
-                <td align="right" valign="top"><b>Message:</b></td>
-                <td><textarea name="message" rows="6" cols="38" placeholder="Your message here..."></textarea></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td><input type="submit" value="Send Message"></td>
-              </tr>
-            </table>
-          </form>
-        </td>
-      </tr>
-    </table>
-    
-    <br><br>
-    
-
-    <table width="80%" border="0" bgcolor="black" cellpadding="15">
-      <tr>
-        <td>
-          <center>
-            <font color="white" size="2">
-              &copy; 2025 Babafemi's Tech Blog. All Rights Reserved.<br>
-              <a href="https://github.com/Femitun" target="_blank" title="to github"><font color=green>GitHub</font></a> | 
-              <a href="#"><font color=green>Twitter</font></a> | 
-              <a href="#"><font color=green>LinkedIn</font></a>
-            </font>
-          </center>
-        </td>
-      </tr>
-    </table>
-    
-  </center>
+    </div>
+  </main>
+  
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="about-container">
+      <div class="about-image-wrapper">
+        <img src="images/Mepic2.jpg" alt="Babafemi" class="about-image">
+        <div class="about-image-decoration"></div>
+      </div>
+      <div class="about-content">
+        <h2 class="about-title">About Me</h2>
+        <div class="about-underline"></div>
+        <p class="about-text">
+          Hi! I'm Babafemi, a passionate developer and tech enthusiast. I created this blog 
+          to share my journey in software development, document what I learn, and help 
+          others who are on the same path.
+        </p>
+        <p class="about-text">
+          Feel free to connect with me and explore my projects!
+        </p>
+        <a href="https://github.com/Femitun" target="_blank" class="about-link">
+          <span class="link-icon">🔗</span> Visit My GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <div class="contact-header">
+        <h2 class="contact-title">Get In Touch</h2>
+        <p class="contact-subtitle">Have a question or want to work together? Drop me a message!</p>
+      </div>
+      <form class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message" class="form-label">Message</label>
+          <textarea id="message" name="message" rows="6" class="form-textarea" placeholder="Your message here..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit-btn">
+          <span class="btn-text">Send Message</span>
+          <span class="btn-icon">✉️</span>
+        </button>
+      </form>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="blog-footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <p class="footer-text">&copy; 2025 Babafemi's Tech Blog. All Rights Reserved.</p>
+        <div class="footer-social">
+          <a href="https://github.com/Femitun" target="_blank" class="footer-link">
+            <span class="social-icon">💻</span> GitHub
+          </a>
+          <span class="footer-divider">•</span>
+          <a href="#" class="footer-link">
+            <span class="social-icon">🐦</span> Twitter
+          </a>
+          <span class="footer-divider">•</span>
+          <a href="#" class="footer-link">
+            <span class="social-icon">💼</span> LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
 </body>
 </html>
