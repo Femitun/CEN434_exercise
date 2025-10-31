@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechStore - Your Online Tech Shop</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- Minimal cart styles -->
+  <style>
+    .cart-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:9998}
+    .cart-modal{position:fixed;inset:10% 5% auto 5%;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:16px;display:none;z-index:9999;max-height:80vh;overflow:auto}
+    .cart-modal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .cart-actions{display:flex;gap:8px}
+    .cart-table{width:100%;border-collapse:collapse}
+    .cart-table th,.cart-table td{border-bottom:1px solid #eee;padding:8px;text-align:left}
+    .cart-qty{width:64px}
+    .text-right{text-align:right}
+    .muted{color:#666}
+    .hidden{display:none}
+  </style>
 </head>
 <body class="ecommerce-page">
     
@@ -265,19 +278,6 @@
         <h3 class="footer-heading">Quick Links</h3>
         <ul class="footer-links">
           <li><a href="#" class="footer-link-item">About Us</a></li>
-          <li><a href="#" class="footer-link-item">Privacy Policy</a></li>
-          <li><a href="#" class="footer-link-item">Terms & Conditions</a></li>
-          <li><a href="#" class="footer-link-item">Shipping Info</a></li>
-          <li><a href="#" class="footer-link-item">Track Order</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3 class="footer-heading">Contact Info</h3>
-        <div class="contact-info">
-          <p class="contact-item">
-            <span class="contact-icon">📧</span> support@techstore.com
-          </p>
           <p class="contact-item">
             <span class="contact-icon">📱</span> +1 (555) 123-4567
           </p>
@@ -297,6 +297,201 @@
       <p>&copy; 2025 TechStore. All Rights Reserved.</p>
     </div>
   </footer>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal-backdrop" id="cartBackdrop"></div>
+  <section class="cart-modal" id="cartModal" aria-hidden="true" role="dialog" aria-labelledby="cartTitle">
+    <header>
+      <h3 id="cartTitle">Your Shopping Cart</h3>
+      <div class="cart-actions">
+        <button id="clearCartBtn" title="Clear cart">Clear All</button>
+        <button id="closeCartBtn" title="Close">✕</button>
+      </div>
+    </header>
+
+    <table class="cart-table" aria-describedby="cartTitle">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th class="text-right">Price</th>
+          <th>Qty</th>
+          <th class="text-right">Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cartItems">
+        <!-- Cart items will be injected here by JavaScript -->
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="3" class="text-right">Total:</th>
+          <th class="text-right" id="cartTotal">$0.00</th>
+          <th></th>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="muted" style="margin-top:10px;font-size:0.9rem;">Tip: Edit quantity and press Enter to update.</p>
+  </section>
+
+  <!-- JavaScript for Cart Functionality -->
+  <script>
+    // Helper functions
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const money = (n) => n.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+    const parsePrice = (txt) => Number(String(txt).replace(/[^0-9.]/g, '')) || 0;
+
+    // Cart state - stored in localStorage
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    // Save cart to localStorage and update badge
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateBadge();
+    }
+
+    // Update the cart badge count
+    function updateBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = $('.cart-badge');
+      if (badge) badge.textContent = count;
+    }
+
+    // Open cart modal
+    function openCart() {
+      $('#cartBackdrop').style.display = 'block';
+      $('#cartModal').style.display = 'block';
+      $('#cartModal').setAttribute('aria-hidden', 'false');
+      renderCart();
+    }
+
+    // Close cart modal
+    function closeCart() {
+      $('#cartBackdrop').style.display = 'none';
+      $('#cartModal').style.display = 'none';
+      $('#cartModal').setAttribute('aria-hidden', 'true');
+    }
+
+    // Add item to cart
+    function addToCart({id, name, price, qty}) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty = Math.min(existing.qty + qty, 999);
+      } else {
+        cart.push({id, name, price, qty});
+      }
+      saveCart();
+      renderCart();
+    }
+
+    // Remove item from cart
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    // Update quantity
+    function setQty(id, qty) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(1, Math.min(999, qty | 0));
+      saveCart();
+      renderCart();
+    }
+
+    // Render cart contents
+    function renderCart() {
+      const tbody = $('#cartItems');
+      tbody.innerHTML = '';
+      
+      if (cart.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#999;">Your cart is empty</td></tr>';
+        $('#cartTotal').textContent = money(0);
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td class="text-right">${money(item.price)}</td>
+          <td>
+            <input class="cart-qty" type="number" min="1" max="999" value="${item.qty}" data-id="${item.id}">
+          </td>
+          <td class="text-right">${money(subtotal)}</td>
+          <td><button data-remove="${item.id}" style="cursor:pointer;padding:4px 12px;border:none;background:#ff6b6b;color:white;border-radius:4px;">Remove</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      
+      $('#cartTotal').textContent = money(total);
+
+      // Bind quantity change handlers
+      $$('#cartItems .cart-qty').forEach(inp => {
+        inp.addEventListener('change', e => setQty(e.target.dataset.id, Number(e.target.value)));
+      });
+
+      // Bind remove button handlers
+      $$('#cartItems [data-remove]').forEach(btn => {
+        btn.addEventListener('click', e => removeFromCart(e.currentTarget.dataset.remove));
+      });
+    }
+
+    // Initialize product cards
+    function bindProductCards() {
+      $$('.product-card-ecommerce').forEach(card => {
+        const name = $('.product-name', card)?.textContent?.trim() || 'Item';
+        const price = parsePrice($('.product-price', card)?.textContent);
+        const addBtn = $('.add-to-cart-btn', card);
+        const qtyInput = $('.quantity-input', card);
+
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            const qty = Math.max(1, Number(qtyInput?.value || 1));
+            // Create a unique ID from the product name
+            const id = name.toLowerCase().replace(/\s+/g, '-');
+            addToCart({id, name, price, qty});
+            
+            // Visual feedback
+            addBtn.textContent = '✓ Added!';
+            setTimeout(() => {
+              addBtn.innerHTML = '<span class="cart-icon">🛒</span> Add to Cart';
+            }, 1000);
+          });
+        }
+      });
+    }
+
+    // Initialize cart UI
+    function bindCartUI() {
+      const cartBtn = $('.cart-btn');
+      cartBtn?.addEventListener('click', openCart);
+      
+      $('#closeCartBtn')?.addEventListener('click', closeCart);
+      $('#cartBackdrop')?.addEventListener('click', closeCart);
+      
+      $('#clearCartBtn')?.addEventListener('click', () => {
+        if (cart.length === 0) return closeCart();
+        if (confirm('Clear all items from cart?')) {
+          cart = [];
+          saveCart();
+          renderCart();
+        }
+      });
+    }
+
+    // Initialize everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      bindProductCards();
+      bindCartUI();
+      updateBadge();
+    });
+  </script>
   
 </body>
 </html>
